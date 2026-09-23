@@ -87,6 +87,13 @@ that gap.
   fixes, lnInclude case-sensitivity handling
 - [[Testing|Testing]] — test-suite runner, verified workflows
 
+### Community
+
+Questions, use reports and port discussion are welcome:
+
+- QQ group: **581148231**
+- QQ: **2358314123**
+
 ### Relationship to upstream
 
 Based on [OpenFOAM v2606](https://gitlab.com/openfoam/core/openfoam)
@@ -181,6 +188,13 @@ OpenFOAM 官方对 Windows 的支持有两条路,但都有明显短板:
 - [[移植技术内幕|Internals]] — DLL 符号导出、MSVC 兼容性修复、
   lnInclude 大小写处理等
 - [[测试与验证|Testing]] — 测试套件运行方式、已验证工作流清单
+
+### 交流沟通
+
+欢迎大家交流使用与移植问题:
+
+- QQ 群:**581148231**
+- QQ:**2358314123**
 
 ### 与上游的关系
 
