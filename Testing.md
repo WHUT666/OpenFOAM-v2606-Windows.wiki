@@ -31,7 +31,12 @@ harness can't supply).
 
 ### Baseline (shared build)
 
-- ~250 PASS, ~55 SKIP
+- **253 PASS / 2 FAIL / 1 TIMEOUT / 57 SKIP** (313 total)
+- The 2 FAILs: `Test-FixedList2` (1 MB default stack overflow —
+  exes now link `/STACK:8MB`, fix verified via `editbin`),
+  `Test-cubicEqn` (2 of ~1.1 M random cubics at the 1e-8 tolerance
+  boundary — MSVC FP codegen difference, kept as sentinel).
+- The TIMEOUT is `Test-one-sided1` (MS-MPI passive-target RMA hang).
 - A handful of expected-abort tests (`Test-sigFpe` etc.) exercise
   deliberate error paths — identical behaviour upstream.
 - MPI tests verified under MS-MPI: `broadcastCopy`,
@@ -124,7 +129,12 @@ powershell ... -Parallel -NProcs 4     # 同时跑 MPI 测试(mpiexec)
 
 ### 基线(共享构建)
 
-- ~250 PASS,~55 SKIP
+- **253 PASS / 2 FAIL / 1 TIMEOUT / 57 SKIP**(共 313 项)
+- 2 个 FAIL:`Test-FixedList2`(默认 1 MB 栈溢出 —— exe 已统一
+  `/STACK:8MB`,editbin 实测修复)、`Test-cubicEqn`(~113 万随机
+  三次方程中 2 项卡在 1e-8 容差边界 —— MSVC 浮点代码生成差异,
+  保留作哨兵)。
+- TIMEOUT 为 `Test-one-sided1`(MS-MPI 被动目标 RMA 挂起)。
 - 少量预期中止测试(`Test-sigFpe` 等)走刻意错误路径 —— 与上游
   行为一致。
 - MS-MPI 下已验证 MPI 测试:`broadcastCopy`、`parallel-barrier1`、

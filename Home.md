@@ -65,10 +65,17 @@ that gap.
   tutorials verified
 - All four decomposition backends (metis / scotch / ptscotch / kahip)
   are real implementations
-- ~250 `Test-*` test apps pass; one-command regression via
-  `etc/run-test-apps.ps1`
-- GitHub Actions builds the Windows package on `v*` tags and
-  smoke-tests it (blockMesh / icoFoam / checkMesh / foamToCcm)
+- **17 plugin DLLs + 19 plugin executables**: cfmesh meshers,
+  avalanche finite-area solvers, research apps, all 15
+  turbulence-community model libraries
+- **253 `Test-*` apps pass** (2 known-difference, 1 MS-MPI hang,
+  57 auto-detected skips); one-command regression via
+  `etc/run-test-apps.ps1`, wired into CI
+- Crash stack traces resolve to file:line via DbgHelp + PDB
+  (`FOAM_ABORT=1` forces a trace on FatalError); exes link 8 MB stacks
+- GitHub Actions builds the Windows package on `v*` tags, runs the
+  regression suite and smoke-tests it (blockMesh / icoFoam /
+  checkMesh / foamToCcm)
 
 ### Wiki pages
 
@@ -157,8 +164,15 @@ OpenFOAM 官方对 Windows 的支持有两条路,但都有明显短板:
   pitzDaily、`pimpleFoam` movingCone、`interFoam` damBreak 等教程
   案例实跑验证
 - 四种分解后端(metis / scotch / ptscotch / kahip)均为真实实现
-- ~250 个 `Test-*` 测试应用通过,`etc/run-test-apps.ps1` 一键回归
-- GitHub Actions 推送 `v*` tag 即自动产出 Windows 安装包并做冒烟测试
+- **17 个插件 DLL + 19 个插件可执行文件**:cfmesh 网格器、
+  avalanche 有限面积求解器、research 应用、全部 15 个
+  turbulence-community 湍流模型库
+- **253 个 `Test-*` 测试通过**(2 项已知平台差异、1 项 MS-MPI 挂起、
+  57 项自动识别跳过),`etc/run-test-apps.ps1` 一键回归且已接入 CI
+- 崩溃栈经 DbgHelp + PDB 解析到文件:行号(`FOAM_ABORT=1` 可让
+  FatalError 强制打印);可执行文件统一 8 MB 栈
+- GitHub Actions 推送 `v*` tag 即自动跑回归套件、产出 Windows
+  安装包并做冒烟测试
 
 ### Wiki 页面导航
 
